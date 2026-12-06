@@ -1,0 +1,36 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f34">
+  <title>{% block title %}SempreJusto Conecta{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}" aria-label="SempreJusto Conecta, início"><span class="brand-mark" aria-hidden="true">SJ</span><span>SempreJusto <strong>Conecta</strong><small>Organização que aproxima pessoas.</small></span></a>
+  {% if user.is_authenticated %}<div class="user-info"><span class="avatar" aria-hidden="true">{{ user.first_name|first|upper }}</span><span><strong>{{ user.first_name }}</strong><small>{% if user.role == 'coordenador' %}Coordenação{% else %}Voluntário{% endif %}</small></span></div>{% endif %}
+</header>
+<div class="app-shell {% if not user.is_authenticated %}auth-shell{% endif %}">
+{% if user.is_authenticated %}
+<aside class="sidebar"><span class="eyebrow">Seu espaço</span><nav aria-label="Menu principal">
+  {% if user.role == 'coordenador' %}
+    <a href="{% url 'coordination' %}" {% if request.resolver_match.url_name == 'coordination' or request.resolver_match.url_name == 'activity_detail' %}aria-current="page"{% endif %}><span aria-hidden="true">▦</span> Gerenciar escalas</a>
+    <a href="{% url 'activity_create' %}" {% if request.resolver_match.url_name == 'activity_create' %}aria-current="page"{% endif %}><span aria-hidden="true">＋</span> Nova atividade</a>
+  {% else %}
+    <a href="{% url 'availability' %}" {% if request.resolver_match.url_name == 'availability' or request.resolver_match.url_name == 'availability_edit' %}aria-current="page"{% endif %}><span aria-hidden="true">▦</span> Minha disponibilidade</a>
+    <a href="{% url 'my_schedule' %}" {% if request.resolver_match.url_name == 'my_schedule' %}aria-current="page"{% endif %}><span aria-hidden="true">☷</span> Minhas escalas</a>
+  {% endif %}
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-logout" type="submit"><span aria-hidden="true">↪</span> Sair</button></form>
+</nav><div class="sidebar-note"><strong>Cada presença faz diferença.</strong><p>Juntos, damos continuidade às ações da comunidade.</p><span>Instituto SempreJusto · ODS 10</span></div></aside>
+{% endif %}
+<main id="conteudo" tabindex="-1">
+{% if messages %}<div class="messages" aria-live="polite" aria-atomic="true">{% for message in messages %}<div class="notice notice-{{ message.tags }}" {% if message.tags == 'error' %}role="alert"{% endif %}><span aria-hidden="true">{% if message.tags == 'error' %}!{% elif message.tags == 'success' %}✓{% else %}i{% endif %}</span><span>{{ message }}</span></div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+<footer>MVP acadêmico · SempreJusto Conecta · Apoio ao trabalho voluntário</footer>
+</main>
+</div>
+</body></html>

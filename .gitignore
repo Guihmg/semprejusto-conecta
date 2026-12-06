@@ -1,0 +1,32 @@
+# Ambientes e configuração local
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Banco, dados pessoais e cópias locais
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+backups/
+media/
+data/
+
+# Python e verificações
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.log
+
+# Saídas geradas
+staticfiles/
+work/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

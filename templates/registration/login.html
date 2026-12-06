@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Entrar · SempreJusto Conecta{% endblock %}
+{% block content %}
+<div class="auth-layout"><section class="auth-intro"><span class="eyebrow">SempreJusto Conecta</span><h1>Mais tempo para<br>fazer o bem.</h1><p>Disponibilidades e escalas em um só lugar, para que cada encontro aconteça com uma equipe preparada.</p><div class="intro-rule"></div><p class="muted">Uma rede de voluntários.<br>Um compromisso com a comunidade.</p></section>
+<section class="panel auth-card" aria-labelledby="login-title"><span class="eyebrow">Bem-vindo</span><h2 id="login-title">Entre no seu espaço</h2><p>Use o e-mail e a senha do seu cadastro.</p><form method="post">{% csrf_token %}{% include 'includes_form.html' %}<button class="btn btn-primary w-100" type="submit">Entrar</button></form><p class="auth-link">Ainda não tem conta? <a href="{% url 'signup' %}">Cadastre-se como voluntário</a></p></section></div>
+{% endblock %}
