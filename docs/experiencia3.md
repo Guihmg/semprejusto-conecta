@@ -54,10 +54,10 @@ Cole a URL completa no campo de link da plataforma acadêmica e anexe a captura 
 | Evidência | Preenchimento após realização |
 | --- | --- |
 | URL do repositório | `https://github.com/Guihmg/semprejusto-conecta` |
-| Branch e commit entregue | A preencher |
-| URL do Pull Request | A preencher após criação |
-| Autorrevisão e correções | A preencher após revisão |
-| Execução de CI | URL e resultado da execução real |
+| Branch e commit funcional verificado | `feat/mvp-escalas` · `15db978f2cc247a690466a29476eed3ff3bad569` |
+| URL do Pull Request | [Pull Request #1](https://github.com/Guihmg/semprejusto-conecta/pull/1) |
+| Autorrevisão e correções | Registradas na descrição do PR e em [verificação inicial](verificacao-inicial.md) |
+| Execução de CI | [Execução 47632232116](https://github.com/Guihmg/semprejusto-conecta/actions/runs/47632232116), aprovada em Windows e Linux com Python 3.12 |
 | Captura da página inicial pública | Anexar na plataforma acadêmica |
 
-Este arquivo orienta a entrega; não declara que publicação, PR, CI remoto ou envio à plataforma já ocorreram.
+Código, Pull Request e CI foram publicados em 06/12/2026. A versão baixada do GitHub também foi comparada com o código local e submetida aos 52 testes. A captura e o envio à plataforma acadêmica têm evidências próprias; este registro não declara que a entrega na plataforma foi enviada, nem substitui a validação com o instituto.
