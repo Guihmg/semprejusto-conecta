@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Cadastro · SempreJusto Conecta{% endblock %}
+{% block content %}<section class="panel signup-card"><span class="eyebrow">Faça parte</span><h1>Cadastro de voluntário</h1><p>Informe seus dados para registrar sua disponibilidade e acompanhar suas escalas.</p><p class="subtle-note">A composição das equipes exige mais de 16 anos. Usamos sua declaração para verificar esse critério, sem coletar sua data de nascimento.</p><p class="field-help">Os campos com * são obrigatórios.</p><form method="post">{% csrf_token %}{% include 'includes_form.html' %}<button class="btn btn-primary" type="submit">Criar minha conta</button><a class="btn btn-outline-secondary" href="{% url 'login' %}">Já tenho uma conta</a></form></section>{% endblock %}
