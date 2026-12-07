@@ -3,7 +3,8 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import IntegrityError, transaction
+from django.db import DatabaseError, IntegrityError, connection, transaction
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
@@ -11,6 +12,23 @@ from .forms import SignupForm, EmailAuthenticationForm, AvailabilityForm, Activi
 from .models import Availability, Activity, Assignment
 from . import services
 from security.throttle import keys_for, is_locked, record_failure, clear_failures
+
+
+@require_http_methods(['GET', 'HEAD'])
+def health(request):
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+            cursor.fetchone()
+        # Também detecta banco sem as migrações principais, sem expor registros.
+        from .models import User
+        User.objects.exists()
+    except DatabaseError:
+        response = JsonResponse({'status': 'down', 'database': 'unavailable', 'service': 'semprejusto-conecta'}, status=503)
+    else:
+        response = JsonResponse({'status': 'up', 'database': 'ok', 'service': 'semprejusto-conecta'})
+    response['Cache-Control'] = 'no-store'
+    return response
 
 
 def coordinator_required(view):
