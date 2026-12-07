@@ -1,0 +1,32 @@
+name: Disponibilidade do SempreJusto
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: availability
+  cancel-in-progress: false
+
+jobs:
+  availability:
+    name: Verificar status UP ou DOWN
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      APP_URL: ${{ vars.APP_URL }}
+    steps:
+      - name: Obter o codigo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Preparar Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Sondar aplicacao e banco por HTTPS
+        run: python scripts/check_availability.py --url "$APP_URL"

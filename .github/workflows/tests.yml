@@ -36,3 +36,11 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
       - name: Executar testes
         run: python manage.py test
+      - name: Verificar estaticos e seguranca de producao
+        env:
+          DJANGO_DEBUG: "0"
+          DJANGO_ALLOWED_HOSTS: "example.onrender.com"
+          DJANGO_CSRF_TRUSTED_ORIGINS: "https://example.onrender.com"
+        run: |
+          python manage.py collectstatic --noinput
+          python manage.py check --deploy --fail-level WARNING

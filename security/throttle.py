@@ -1,4 +1,6 @@
 from datetime import timedelta
+from ipaddress import ip_address
+from django.conf import settings
 from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
@@ -7,9 +9,17 @@ from .models import LoginAttempt
 
 
 def keys_for(request, email):
-    # REMOTE_ADDR vem do servidor. Cabeçalhos de proxy não são confiados automaticamente.
+    origin = request.META.get('REMOTE_ADDR', 'unknown')
+    # O ingress do Render acrescenta o IP real à direita. Ignorar valores enviados à esquerda.
+    # Fora dessa implantação controlada, conservar o endereço fornecido pelo servidor WSGI.
+    if getattr(settings, 'ON_RENDER', False):
+        forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '').split(',')[-1].strip()
+        try:
+            origin = str(ip_address(forwarded))
+        except ValueError:
+            pass
     return [salted_hmac('login-throttle', value, algorithm='sha256').hexdigest()
-            for value in ('account:' + email.strip().casefold(), 'origin:' + request.META.get('REMOTE_ADDR', 'unknown'))]
+            for value in ('account:' + email.strip().casefold(), 'origin:' + origin)]
 
 
 def is_locked(keys):
